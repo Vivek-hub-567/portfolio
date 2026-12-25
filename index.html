@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vivek Khedekar — Data Science &amp; AI/ML Portfolio</title>
+    <meta
+      name="description"
+      content="Interactive portfolio of Vivek Khedekar, Data Scientist & Data Analyst specializing in Python, Scikit-learn, NLP, LLMs, RAG, FAISS, SQL, and Power BI."
+    />
+    <meta name="theme-color" content="#f7f9fc" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      // Bright (light) theme is ALWAYS the default on first visit.
+      // Dark mode only activates when the user explicitly toggles it.
+      (function () {
+        try {
+          var saved = localStorage.getItem("vk-theme");
+          if (saved === "dark" || saved === "light") {
+            document.documentElement.setAttribute("data-theme", saved);
+          } else {
+            document.documentElement.setAttribute("data-theme", "light");
+          }
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Scroll Progress Hairline -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="Vivek Khedekar Home">
+          <img
+            src="assets/vivek-profile.jpg"
+            alt=""
+            class="brand-avatar"
+            width="30"
+            height="30"
+          />
+          <span class="brand-text">Vivek Khedekar</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#datalab" data-nav="datalab">Data Lab</a>
+          <a href="#projects" data-nav="projects">Projects</a>
+          <a href="#experience" data-nav="experience">Experience</a>
+          <a href="#skills" data-nav="skills">Skills</a>
+          <a href="#credentials" data-nav="credentials">Credentials</a>
+          <a href="#contact" data-nav="contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="cmd-trigger"
+            id="cmd-open"
+            aria-label="Open quick command palette"
+            title="Quick jump (Ctrl+K)"
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span class="cmd-label">Search</span>
+            <kbd class="font-mono">Ctrl K</kbd>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Switch between bright and dark theme"
+            title="Switch bright / dark theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <a
+            href="assets/Vivek_Khedekar_Resume.pdf"
+            download="Vivek_Khedekar_Resume.pdf"
+            class="btn btn-sm btn-primary header-resume"
+            id="header-download-cv"
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download CV</span>
+          </a>
+
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-nav" id="mobile-nav" hidden>
+        <nav aria-label="Mobile navigation">
+          <a href="#datalab">Data Lab</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#credentials">Credentials</a>
+          <a href="#contact">Contact</a>
+          <a href="assets/Vivek_Khedekar_Resume.pdf" download="Vivek_Khedekar_Resume.pdf">
+            Download Resume (PDF) ↓
+          </a>
+          <a href="resume.html" target="_blank" rel="noopener">Preview / Print CV ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <canvas id="vector-canvas" class="vector-canvas" aria-hidden="true"></canvas>
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+
+        <div class="container hero-inner">
+          <div class="hero-copy reveal">
+            <div class="availability-pill" id="hero-availability">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>B.Tech AI '27 · Open to Data Scientist &amp; Data Analyst Roles</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="hero-name" id="hero-name">Vivek Khedekar</span>
+              <span class="hero-role">
+                Data Scientist <em>&amp;</em> Data Analyst
+              </span>
+            </h1>
+
+            <p class="hero-tagline" id="hero-tagline"></p>
+
+            <div class="hero-cta-row">
+              <a
+                href="assets/Vivek_Khedekar_Resume.pdf"
+                download="Vivek_Khedekar_Resume.pdf"
+                class="btn btn-primary"
+                id="hero-download-cv"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download Resume</span>
+              </a>
+
+              <a href="#datalab" class="btn btn-secondary">
+                <span>Launch Data Lab</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg>
+              </a>
+
+              <a href="resume.html" class="btn btn-ghost" target="_blank" rel="noopener">
+                Preview CV ↗
+              </a>
+            </div>
+
+            <div class="hero-meta-row" id="hero-meta-row">
+              <span class="meta-item">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Nagpur, Pune
+              </span>
+              <span class="meta-sep" aria-hidden="true">/</span>
+              <span class="meta-item font-mono" id="hero-clock">--:-- IST</span>
+              <span class="meta-sep" aria-hidden="true">/</span>
+              <a href="#" class="meta-link" id="hero-linkedin">LinkedIn</a>
+              <span class="meta-sep" aria-hidden="true">/</span>
+              <a href="#" class="meta-link" id="hero-github">GitHub</a>
+              <span class="meta-sep" aria-hidden="true">/</span>
+              <button type="button" class="meta-link meta-btn" id="copy-email-hero">Copy Email</button>
+            </div>
+          </div>
+
+          <!-- Editorial Portrait & Data Telemetry Card -->
+          <div class="hero-portrait-wrap reveal">
+            <div class="portrait-card" id="portrait-card">
+              <div class="portrait-topbar font-mono">
+                <span>PROFILE · VIVEK_KHEDEKAR</span>
+                <span class="live-chip">
+                  <span class="live-dot"></span>READY
+                </span>
+              </div>
+
+              <div class="portrait-frame">
+                <img
+                  src="assets/vivek-profile.jpg"
+                  alt="Portrait of Vivek Khedekar, Data Scientist and Data Analyst"
+                  class="portrait-img"
+                />
+                <span class="corner tl" aria-hidden="true"></span>
+                <span class="corner tr" aria-hidden="true"></span>
+                <span class="corner bl" aria-hidden="true"></span>
+                <span class="corner br" aria-hidden="true"></span>
+              </div>
+
+              <div class="portrait-meta">
+                <div class="meta-cell">
+                  <span class="meta-k font-mono">DEGREE</span>
+                  <span class="meta-v">B.Tech AI · 2027</span>
+                </div>
+                <div class="meta-cell">
+                  <span class="meta-k font-mono">CORE STACK</span>
+                  <span class="meta-v">Python · SQL · RAG</span>
+                </div>
+                <div class="meta-cell">
+                  <span class="meta-k font-mono">LOCATION</span>
+                  <span class="meta-v">Nagpur, Pune</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="floating-badge badge-left font-mono" aria-hidden="true">
+              <span class="badge-label">vector_db</span>
+              <span class="badge-val">FAISS · ChromaDB</span>
+            </div>
+            <div class="floating-badge badge-right font-mono" aria-hidden="true">
+              <span class="badge-label">notebook</span>
+              <span class="badge-val">EDA → Deploy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="stat-strip reveal" id="stat-strip"></div>
+        </div>
+      </section>
+
+      <!-- Interactive Data Lab -->
+      <section class="section section-lab" id="datalab">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow font-mono">01 / INTERACTIVE WORKBENCH</p>
+              <h2 class="section-title">Query My <em>Background</em></h2>
+            </div>
+            <p class="section-lead">
+              Built like a real data notebook—run SQL queries against my resume tables, test live TF-IDF cosine similarity, or explore my 2019–2027 timeline.
+            </p>
+          </div>
+
+          <div class="lab-shell reveal">
+            <div class="lab-tabs" role="tablist" aria-label="Interactive Data Lab tools">
+              <button type="button" role="tab" aria-selected="true" class="lab-tab active" data-lab-tab="sql">
+                <span class="font-mono lab-tab-icon">&gt;_</span>
+                <span>SQL Console</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="lab-tab" data-lab-tab="vector">
+                <span class="font-mono lab-tab-icon">cos(θ)</span>
+                <span>Vector Similarity Lab</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="lab-tab" data-lab-tab="timeline">
+                <span class="font-mono lab-tab-icon">t(x)</span>
+                <span>Timeline &amp; Coverage</span>
+              </button>
+            </div>
+
+            <!-- Panel 1: SQL Console -->
+            <div class="lab-panel" id="lab-sql" role="tabpanel">
+              <div class="sql-presets" id="sql-presets"></div>
+
+              <div class="sql-editor">
+                <div class="sql-editor-bar font-mono">
+                  <span>In [1]: portfolio.db · tables: <code>experience</code>, <code>projects</code>, <code>skills</code>, <code>certifications</code>, <code>education</code></span>
+                  <span id="sql-exec-meta">ready</span>
+                </div>
+                <div class="sql-input-row">
+                  <textarea
+                    id="sql-input"
+                    class="sql-input font-mono"
+                    rows="2"
+                    spellcheck="false"
+                    aria-label="SQL query input"
+                  >SELECT * FROM projects;</textarea>
+                  <button type="button" class="btn btn-primary" id="sql-run-btn">
+                    ▶ Run Query
+                  </button>
+                </div>
+              </div>
+
+              <div class="sql-output" id="sql-output" aria-live="polite"></div>
+            </div>
+
+            <!-- Panel 2: Live Vector Cosine Similarity Lab -->
+            <div class="lab-panel" id="lab-vector" role="tabpanel" hidden>
+              <div class="vector-top">
+                <div class="vector-input-wrap">
+                  <label for="vec-query" class="font-mono query-label">ENTER A SEARCH PROMPT (LIVE TF-IDF COSINE SIMILARITY)</label>
+                  <div class="vec-input-row">
+                    <input
+                      id="vec-query"
+                      type="text"
+                      class="vec-input"
+                      value="loan agreement eligibility PDFs using RAG and FAISS"
+                      placeholder="Try: Power BI SQL dashboards, agent memory, Anthropic..."
+                    />
+                    <button type="button" class="btn btn-primary" id="vec-run-btn">Compute</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vec-presets" id="vec-presets"></div>
+
+              <div class="vector-grid">
+                <div class="vec-canvas-box">
+                  <div class="box-header font-mono">
+                    <span>2D SEMANTIC PROJECTION (LIVE)</span>
+                    <span id="vec-top-score">cos(θ) = —</span>
+                  </div>
+                  <canvas id="sim-scatter" class="sim-scatter" aria-label="2D vector similarity scatter plot"></canvas>
+                </div>
+
+                <div class="vec-results-box">
+                  <div class="box-header font-mono">
+                    <span>RANKED MATCHES</span>
+                    <span>TF-IDF · REAL JS</span>
+                  </div>
+                  <div id="vec-results" class="vec-results" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Career Timeline & Skill Coverage Chart -->
+            <div class="lab-panel" id="lab-timeline" role="tabpanel" hidden>
+              <div class="timeline-viz-box">
+                <div class="box-header font-mono">
+                  <span>CHRONOLOGICAL MILESTONES (2019 — 2027)</span>
+                  <span>CLICK ANY NODE TO INSPECT</span>
+                </div>
+                <div class="gantt-chart" id="milestone-chart"></div>
+                <div class="milestone-detail" id="milestone-detail" aria-live="polite"></div>
+              </div>
+
+              <div class="coverage-box">
+                <div class="box-header font-mono">
+                  <span>SKILL CATEGORY DENSITY (FROM RESUME)</span>
+                  <span>ITEMS PER GROUP</span>
+                </div>
+                <div class="coverage-bars" id="coverage-bars"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow font-mono">02 / SELECTED WORK</p>
+              <h2 class="section-title">Featured <em>Projects</em></h2>
+            </div>
+            <p class="section-lead">
+              Applied LLM, RAG, and NLP systems engineered to solve real document-review and conversational memory bottlenecks.
+            </p>
+          </div>
+
+          <div class="filter-bar reveal" id="project-filters" role="tablist" aria-label="Filter projects by technology"></div>
+
+          <div class="projects-grid" id="projects-grid"></div>
+
+          <!-- Interactive Conceptual Architecture Explorer -->
+          <div class="explorer-card reveal" id="architecture-explorer">
+            <div class="explorer-top">
+              <div>
+                <p class="eyebrow font-mono">INTERACTIVE WALKTHROUGH · CONCEPTUAL</p>
+                <h3 class="explorer-title">How the RAG Pipelines Work</h3>
+              </div>
+              <div class="explorer-switch" id="explorer-switch" role="tablist" aria-label="Select project pipeline"></div>
+            </div>
+
+            <div class="explorer-query">
+              <span class="query-label font-mono">SAMPLE PROMPT</span>
+              <p id="explorer-query-text"></p>
+            </div>
+
+            <div class="explorer-progress-track" aria-hidden="true">
+              <div class="explorer-progress-bar" id="explorer-progress-bar"></div>
+            </div>
+
+            <div class="explorer-stages" id="explorer-stages" role="tablist" aria-label="Pipeline stages"></div>
+
+            <div class="explorer-detail" id="explorer-detail" aria-live="polite"></div>
+
+            <div class="explorer-controls">
+              <span class="explorer-note font-mono">Conceptual architecture walkthrough — no live LLM backend required.</span>
+              <div class="explorer-nav">
+                <button type="button" class="btn btn-sm btn-outline" id="explorer-autoplay">▶ Auto-Step</button>
+                <button type="button" class="btn btn-sm btn-outline" id="explorer-prev">← Prev</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="explorer-next">Next →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section class="section section-alt" id="experience">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow font-mono">03 / EXPERIENCE</p>
+              <h2 class="section-title">Work <em>History</em></h2>
+            </div>
+            <p class="section-lead">
+              Two hands-on internships applying Python, Scikit-learn, NLP, SQL, and Power BI across real-world datasets and stakeholder reporting.
+            </p>
+          </div>
+
+          <div class="timeline" id="experience-timeline"></div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="section" id="skills">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow font-mono">04 / CAPABILITIES</p>
+              <h2 class="section-title">Technical <em>Skills</em></h2>
+            </div>
+            <p class="section-lead">
+              Click any highlighted skill to inspect the projects and internships where it was put into practice.
+            </p>
+          </div>
+
+          <div class="skill-inspector reveal" id="skill-inspector" hidden aria-live="polite"></div>
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </section>
+
+      <!-- Education & Certifications -->
+      <section class="section section-alt" id="credentials">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow font-mono">05 / BACKGROUND</p>
+              <h2 class="section-title">Education <em>&amp;</em> Certifications</h2>
+            </div>
+            <p class="section-lead">
+              Academic foundation in Artificial Intelligence paired with industry certifications across Python, SQL, Machine Learning, and Generative AI.
+            </p>
+          </div>
+
+          <div class="credentials-layout">
+            <div class="credentials-col reveal">
+              <h3 class="subhead font-mono">EDUCATION</h3>
+              <div class="edu-list" id="education-list"></div>
+            </div>
+
+            <div class="credentials-col reveal">
+              <h3 class="subhead font-mono">COURSES &amp; CERTIFICATIONS</h3>
+              <div class="cert-list" id="certifications-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="contact-layout reveal">
+            <div class="contact-info">
+              <p class="eyebrow font-mono">06 / GET IN TOUCH</p>
+              <h2 class="section-title">Let’s build something <em>useful.</em></h2>
+              <p class="contact-copy">
+                Currently pursuing my B.Tech in Artificial Intelligence at RTMNU (graduating Mar 2027) and open to Data Scientist and Data Analyst opportunities.
+              </p>
+
+              <div class="contact-cards">
+                <button type="button" class="contact-card" id="contact-email-card" data-copy="vivekkhedekar007@gmail.com">
+                  <span class="contact-card-label font-mono">EMAIL · CLICK TO COPY</span>
+                  <span class="contact-card-value" id="contact-email-text">vivekkhedekar007@gmail.com</span>
+                </button>
+                <button type="button" class="contact-card" id="contact-phone-card" data-copy="9607773097">
+                  <span class="contact-card-label font-mono">PHONE · CLICK TO COPY</span>
+                  <span class="contact-card-value" id="contact-phone-text">+91 9607773097</span>
+                </button>
+                <div class="contact-card static">
+                  <span class="contact-card-label font-mono">LOCATION &amp; LOCAL TIME</span>
+                  <span class="contact-card-value">Nagpur, Pune · <span class="font-mono" id="contact-clock">--:-- IST</span></span>
+                </div>
+              </div>
+
+              <div class="social-row">
+                <a
+                  href="assets/Vivek_Khedekar_Resume.pdf"
+                  download="Vivek_Khedekar_Resume.pdf"
+                  class="btn btn-primary btn-sm"
+                  id="contact-download-cv"
+                >
+                  Download Vivek_Khedekar_Resume.pdf ↓
+                </a>
+                <a href="resume.html" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Preview CV ↗</a>
+                <a href="#" class="btn btn-outline btn-sm" id="contact-linkedin">LinkedIn ↗</a>
+                <a href="#" class="btn btn-outline btn-sm" id="contact-github">GitHub ↗</a>
+              </div>
+            </div>
+
+            <form class="contact-form" id="contact-form" novalidate>
+              <h3 class="form-title">Send a quick note</h3>
+              <p class="form-note">Opens your default email client prefilled with your message.</p>
+
+              <div class="field">
+                <label for="sender-name">Your Name</label>
+                <input id="sender-name" name="name" type="text" placeholder="Jane Doe" required />
+              </div>
+
+              <div class="field">
+                <label for="sender-subject">Subject</label>
+                <input id="sender-subject" name="subject" type="text" placeholder="Data Science / AI Role Opportunity" required />
+              </div>
+
+              <div class="field">
+                <label for="sender-message">Message</label>
+                <textarea id="sender-message" name="message" rows="4" placeholder="Hi Vivek, I came across your portfolio and..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                <span>Compose Email</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="footer-year">2026</span> Vivek Khedekar · Press <kbd class="inline-kbd font-mono">Ctrl K</kbd> to navigate fast.</p>
+        <a href="#top" class="back-to-top font-mono">↑ Back to top</a>
+      </div>
+    </footer>
+
+    <!-- Command Palette (Ctrl+K) -->
+    <div class="cmd-backdrop" id="cmd-backdrop" hidden>
+      <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick command palette">
+        <div class="cmd-search-row">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="cmd-input"
+            class="cmd-input"
+            placeholder="Jump to a section, run SQL, switch theme, or download CV..."
+            autocomplete="off"
+          />
+          <button type="button" class="cmd-esc font-mono" id="cmd-close">ESC</button>
+        </div>
+        <div class="cmd-list" id="cmd-list" role="listbox"></div>
+      </div>
+    </div>
+
+    <!-- Project Detail Drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden>
+      <aside
+        class="project-drawer"
+        id="project-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drawer-title"
+      >
+        <div class="drawer-header">
+          <span class="font-mono drawer-eyebrow" id="drawer-eyebrow">PROJECT BRIEF</span>
+          <button type="button" class="icon-btn" id="drawer-close" aria-label="Close project details">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="drawer-body" id="drawer-body"></div>
+      </aside>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
