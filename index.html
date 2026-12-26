@@ -45,13 +45,7 @@
     <header class="site-header" id="site-header">
       <div class="container header-inner">
         <a href="#top" class="brand" aria-label="Vivek Khedekar Home">
-          <img
-            src="assets/vivek-profile.jpg"
-            alt=""
-            class="brand-avatar"
-            width="30"
-            height="30"
-          />
+          <span class="brand-mark" aria-hidden="true">VK</span>
           <span class="brand-text">Vivek Khedekar</span>
         </a>
 
@@ -212,27 +206,46 @@
             </div>
           </div>
 
-          <!-- Editorial Portrait & Data Telemetry Card -->
+          <!-- Data Focus Panel (image-free) -->
           <div class="hero-portrait-wrap reveal">
-            <div class="portrait-card" id="portrait-card">
+            <aside class="portrait-card focus-panel" id="portrait-card" aria-label="Core engineering focus">
               <div class="portrait-topbar font-mono">
-                <span>PROFILE · VIVEK_KHEDEKAR</span>
+                <span>SYSTEM_FOCUS · VIVEK</span>
                 <span class="live-chip">
                   <span class="live-dot"></span>READY
                 </span>
               </div>
 
-              <div class="portrait-frame">
-                <img
-                  src="assets/vivek-profile.jpg"
-                  alt="Portrait of Vivek Khedekar, Data Scientist and Data Analyst"
-                  class="portrait-img"
-                />
-                <span class="corner tl" aria-hidden="true"></span>
-                <span class="corner tr" aria-hidden="true"></span>
-                <span class="corner bl" aria-hidden="true"></span>
-                <span class="corner br" aria-hidden="true"></span>
-              </div>
+              <ul class="hero-focus-list">
+                <li>
+                  <span class="focus-idx font-mono">01</span>
+                  <div>
+                    <strong>Data Science &amp; ML</strong>
+                    <p>Collection, EDA, preprocessing, and Scikit-learn classification &amp; regression.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="focus-idx font-mono">02</span>
+                  <div>
+                    <strong>SQL &amp; BI Analytics</strong>
+                    <p>Querying, reporting, Power BI, Matplotlib, and Seaborn dashboards.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="focus-idx font-mono">03</span>
+                  <div>
+                    <strong>NLP &amp; Document AI</strong>
+                    <p>PDF parsing, entity extraction, sentiment analysis, and summarization.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="focus-idx font-mono">04</span>
+                  <div>
+                    <strong>LLM &amp; RAG Systems</strong>
+                    <p>FAISS &amp; ChromaDB vector retrieval with persistent agent memory.</p>
+                  </div>
+                </li>
+              </ul>
 
               <div class="portrait-meta">
                 <div class="meta-cell">
@@ -248,16 +261,7 @@
                   <span class="meta-v">Nagpur, Pune</span>
                 </div>
               </div>
-            </div>
-
-            <div class="floating-badge badge-left font-mono" aria-hidden="true">
-              <span class="badge-label">vector_db</span>
-              <span class="badge-val">FAISS · ChromaDB</span>
-            </div>
-            <div class="floating-badge badge-right font-mono" aria-hidden="true">
-              <span class="badge-label">notebook</span>
-              <span class="badge-val">EDA → Deploy</span>
-            </div>
+            </aside>
           </div>
         </div>
 

@@ -103,6 +103,7 @@ html {
 
 body {
   margin: 0;
+  padding-top: var(--header-h);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.65;
@@ -182,9 +183,11 @@ ul {
 
 /* Header */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 100;
+  left: 0;
+  right: 0;
+  z-index: 120;
   height: var(--header-h);
   background: var(--header-bg);
   backdrop-filter: blur(14px);
@@ -215,13 +218,18 @@ ul {
   white-space: nowrap;
 }
 
-.brand-avatar {
+.brand-mark {
+  display: grid;
+  place-items: center;
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  object-fit: cover;
-  object-position: center 20%;
-  border: 1px solid var(--border-strong);
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .site-nav {
@@ -619,38 +627,52 @@ ul {
   background: var(--teal);
 }
 
-.portrait-frame {
-  position: relative;
-  aspect-ratio: 1 / 1.02;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--bg-alt);
+.focus-panel {
+  max-width: 410px;
+  padding: 22px;
 }
 
-.portrait-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 18%;
+.hero-focus-list {
+  list-style: none;
+  padding: 14px 0 6px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border-top: 1px solid var(--border);
 }
 
-.corner {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-color: rgba(255, 255, 255, 0.85);
-  border-style: solid;
-  pointer-events: none;
+.hero-focus-list li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 10px;
+  align-items: start;
 }
-.corner.tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
-.corner.tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
-.corner.bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
-.corner.br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+.focus-idx {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding-top: 3px;
+}
+
+.hero-focus-list strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.hero-focus-list p {
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: var(--muted);
+}
 
 .portrait-meta {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 0.92fr 1.25fr 0.88fr;
   gap: 8px;
   margin-top: 12px;
   padding-top: 12px;
@@ -670,12 +692,10 @@ ul {
 }
 
 .meta-v {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .floating-badge {
@@ -2308,8 +2328,9 @@ button.skill-pill.active {
     order: -1;
     justify-content: center;
   }
-  .portrait-card {
-    max-width: 310px;
+  .portrait-card,
+  .focus-panel {
+    max-width: 440px;
   }
   .projects-grid,
   .vector-grid,
